@@ -47,8 +47,5 @@ public class Pregunta {
 
     public void preguntasEspanol() {
     }
-
-    public void preguntasMatematicas() {
-    }
     
 }
