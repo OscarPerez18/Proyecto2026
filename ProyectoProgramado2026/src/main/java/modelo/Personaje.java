@@ -8,18 +8,20 @@ package modelo;
  *
  * @author blood
  */
-public class Personajes {
+public class Personaje {
     
     private String nombre;
-    private int vidas;
-    private String dificultad;
-
-    public Personajes() {
+    private int vidas; // cantidad de vidas disponibles
+  
+    public Personaje() {
     }
 
-    public String getNombre() {
-        return nombre;
+    public Personaje(String nombre, int vidas) {
+        this.nombre = nombre;
+        this.vidas = vidas;
     }
+
+   
 
     public void setNombre(String nombre) {
         this.nombre = nombre;
@@ -33,19 +35,15 @@ public class Personajes {
         this.vidas = vidas;
     }
 
-    public String getDificultad() {
-        return dificultad;
-    }
-
-    public void setDificultad(String dificultad) {
-        this.dificultad = dificultad;
-    }
+  
 
     public void perderVida() {
+         vidas --;
     }
-
+    
+    //Comprueba si las vidas son iguales a cero
     public boolean estaDerrotado() {
-        return false;
+        return vidas == 0;
     }
     
 }

@@ -8,17 +8,24 @@ package modelo;
  *
  * @author blood
  */
+//Esta calae guarda los enunciados de las preguntas,respuestas correctas
+// evaluaciones y talez la retroalimentacion
+// En caso que esta no se muestre en ventana aparte en vists
 public class Pregunta {
-    
+
     private String enunciado;
     private String respuestaCorrecta;
-    private int puntuacion;
 
+    //se evalua su uso
+    //private String explicaion;
+    // se quita puntuacion ya que nos basamos en vidas
+//Constructor vacio
     public Pregunta() {
     }
 
-    public String getEnunciado() {
-        return enunciado;
+    public Pregunta(String enunciado, String respuestaCorrecta) {
+        this.enunciado = enunciado;
+        this.respuestaCorrecta = respuestaCorrecta;
     }
 
     public void setEnunciado(String enunciado) {
@@ -33,19 +40,12 @@ public class Pregunta {
         this.respuestaCorrecta = respuestaCorrecta;
     }
 
-    public int getPuntuacion() {
-        return puntuacion;
+    //falta agregar get y set de explicaon
+    //Esta evaluacion devuelve true si acierta y false si falla 
+    //Por lo que el controlador se va a encargaer de actualizar 
+    //las vidas en base a este metodo
+    public boolean evaluarRespuesta(String respuesta) {
+        return respuesta.equalsIgnoreCase(respuestaCorrecta);
     }
 
-    public void setPuntuacion(int puntuacion) {
-        this.puntuacion = puntuacion;
-    }
-
-    public boolean evaluarRespuesta() {
-        return false;
-    }
-
-    public void preguntasEspanol() {
-    }
-    
 }

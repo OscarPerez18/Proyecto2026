@@ -12,23 +12,31 @@ import java.util.ArrayList;
  */
 public class Capitulo {
 
-    private ArrayList<Pregunta> pregunta;
+    //Atributos 
     private int numero;
     private String titulo;
-    private String narracion;
+    private String dificultad;//se sustituye por narracion
+    private Personaje enemigo; //enemigo asignado al capitulo
 
+    
+    //Creamos e inicializamos el Array que contendra las preguntas 
+   //Para cada capitulo
+     private ArrayList<Pregunta> preguntas = new ArrayList<>();
+    //Contructor vacio 
     public Capitulo() {
-        pregunta = new ArrayList<>();
+        
     }
 
-    public ArrayList<Pregunta> getPregunta() {
-        return pregunta;
+    //constructor para incializar los datos del capitulo
+    public Capitulo(int numero, String titulo, String dificultad, Personaje enemigo) {
+        this.numero = numero;
+        this.titulo = titulo;
+        this.dificultad = dificultad;
+        this.enemigo = enemigo;
+
     }
 
-    public void setPregunta(ArrayList<Pregunta> pregunta) {
-        this.pregunta = pregunta;
-    }
-
+    //getters y setters
     public int getNumero() {
         return numero;
     }
@@ -45,17 +53,32 @@ public class Capitulo {
         this.titulo = titulo;
     }
 
-    public String getNarracion() {
-        return narracion;
+    public String getDificultad() {
+        return dificultad;
     }
 
-    public void setNarracion(String narracion) {
-        this.narracion = narracion;
+    public void setDificultad(String dificultad) {
+        this.dificultad = dificultad;
     }
 
-    public void mostrarNarracion() {
+    //metodo mostrar narracion se 
+    //remplaza por agregar pregunta
+    //Para poder agregar una pregunta a la lista
+    public void agregarPregunta(Pregunta pregunta) {
+        preguntas.add(pregunta);
     }
 
-    public void iniciarReto() {
+    //inciar reto se cambia por obtener pregunta
+    //Se obtiene la pregunta segun su posicion 
+    public Pregunta obtenerPregunta(int indice) {
+        return preguntas.get(indice);
     }
-}
+
+    // Obtener cantidad de preguntas
+    //Se devuelven las 5 preguntas alamacenadas en el Array
+    //para cada capitulo
+    public int getCantidadPreguntas() {
+        return preguntas.size();
+    }
+
+}//Fin class capitulo

@@ -4,14 +4,24 @@
  */
 package controlador;
 
+import modelo.Juego;
+
 /**
  *
  * @author blood
  */
+//Esta clase contendra el controlador proncipal el cual 
+//conecta la vista del menu principal
 public class ControladorMenu {
+    private Juego juego; //referencia a la partida 
     
-    public void inicio() {
-        
+    
+    //constructor que recibe la vista de la ventana ,enu falta
+    
+    
+    public void iniciarJuego (){
+    
+    //falta swicth para opciones de menu en base a la vista
+    
     }
-    
 }
