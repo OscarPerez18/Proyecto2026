@@ -4,6 +4,8 @@
  */
 package vista;
 
+import controlador.Controlador;
+
 /**
  *
  * @author blood
@@ -17,6 +19,10 @@ public class MenuPrincipal extends javax.swing.JFrame {
      */
     public MenuPrincipal() {
         initComponents();
+    }
+
+    public MenuPrincipal(Controlador aThis) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 
     /**

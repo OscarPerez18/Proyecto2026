@@ -4,7 +4,7 @@
 
 package main;
 
-import controlador.ControladorMenu;
+import controlador.Controlador;
 
 /**
  *
@@ -13,7 +13,7 @@ import controlador.ControladorMenu;
 public class Principal {
 
     public static void main(String[] args) {
-        ControladorMenu menu = new ControladorMenu();
+        Controlador menu = new Controlador();
         menu.iniciarJuego();
         
     }//fin del main 

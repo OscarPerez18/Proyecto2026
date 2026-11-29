@@ -6,26 +6,32 @@ package modelo;
 
 /**
  *
- * @author blood
+ *
  */
 //Esta calae guarda los enunciados de las preguntas,respuestas correctas
 // evaluaciones y talez la retroalimentacion
-// En caso que esta no se muestre en ventana aparte en vists
-public class Pregunta {
+// En caso que esta no se muestre en ventana aparte en vista
+    
+   public class Pregunta implements Evaluable {
 
     private String enunciado;
     private String respuestaCorrecta;
-
-    //se evalua su uso
-    //private String explicaion;
-    // se quita puntuacion ya que nos basamos en vidas
-//Constructor vacio
+    private int puntuacion;
+    private String explicacion;
     public Pregunta() {
+        this("", "", 1, "");
     }
 
-    public Pregunta(String enunciado, String respuestaCorrecta) {
+    public Pregunta(String enunciado, String respuestaCorrecta,
+                    int puntuacion, String explicacion) {
         this.enunciado = enunciado;
         this.respuestaCorrecta = respuestaCorrecta;
+        this.puntuacion = puntuacion;
+        this.explicacion = explicacion;
+    }
+
+    public String getEnunciado() {
+        return enunciado;
     }
 
     public void setEnunciado(String enunciado) {
@@ -40,12 +46,37 @@ public class Pregunta {
         this.respuestaCorrecta = respuestaCorrecta;
     }
 
-    //falta agregar get y set de explicaon
-    //Esta evaluacion devuelve true si acierta y false si falla 
-    //Por lo que el controlador se va a encargaer de actualizar 
-    //las vidas en base a este metodo
-    public boolean evaluarRespuesta(String respuesta) {
-        return respuesta.equalsIgnoreCase(respuestaCorrecta);
+    public int getPuntuacion() {
+        return puntuacion;
     }
 
+    public void setPuntuacion(int puntuacion) {
+        this.puntuacion = puntuacion;
+    }
+
+    public String getExplicacion() {
+        return explicacion;
+    }
+
+    public void setExplicacion(String explicacion) {
+        this.explicacion = explicacion;
+    }
+
+    @Override
+    public boolean evaluarRespuesta(String respuesta) {
+        return respuesta != null
+                && respuesta.trim().equalsIgnoreCase(
+                        respuestaCorrecta.trim());
+    }
+
+    public void preguntasEspanol() {
+        // Las preguntas se cargan desde la clase Capitulo.
+    }
+
+    public void preguntasMatematicas() {
+        // Reservado para futuras actividades.
+    }
 }
+ 
+    
+    
