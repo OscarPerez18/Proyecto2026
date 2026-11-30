@@ -92,7 +92,7 @@ public class GUI_TipoPalabra extends javax.swing.JFrame {
                 btnCerrarActionPerformed(evt);
             }
         });
-        pnlBack.add(btnCerrar, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 450, -1, -1));
+        pnlBack.add(btnCerrar, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 450, -1, -1));
 
         txtInfo.setColumns(20);
         txtInfo.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N

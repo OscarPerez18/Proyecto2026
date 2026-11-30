@@ -8,11 +8,7 @@ package vista;
  *
  * @author PC
  */
-public class GUI_Personajes extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(GUI_Personajes.class.getName());
-
-    /**
+public class GUI_Personajes extends javax.swing.JFrame {    /**
      * Creates new form GUI_Personajes
      */
     public GUI_Personajes() {
@@ -46,10 +42,10 @@ public class GUI_Personajes extends javax.swing.JFrame {
         lblPersonajes.setFont(new java.awt.Font("Segoe UI Black", 3, 36)); // NOI18N
         lblPersonajes.setForeground(new java.awt.Color(0, 0, 0));
         lblPersonajes.setText("Personajes");
-        pnlback.add(lblPersonajes, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 100, -1, -1));
+        pnlback.add(lblPersonajes, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 80, -1, -1));
 
         lblZorro.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Personajes/zorro_sin_fondo_200x200.png"))); // NOI18N
-        pnlback.add(lblZorro, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 160, 200, 240));
+        pnlback.add(lblZorro, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 140, 200, 240));
 
         lblNombreZorro.setFont(new java.awt.Font("Segoe UI", 3, 36)); // NOI18N
         lblNombreZorro.setForeground(new java.awt.Color(0, 0, 0));
@@ -57,25 +53,26 @@ public class GUI_Personajes extends javax.swing.JFrame {
         pnlback.add(lblNombreZorro, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 390, -1, -1));
 
         lblBuho.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Personajes/buho_200x200_transparente.png"))); // NOI18N
-        pnlback.add(lblBuho, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 170, 240, 210));
+        pnlback.add(lblBuho, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 160, 240, 210));
 
         lblNombreBuho.setFont(new java.awt.Font("Segoe UI", 3, 36)); // NOI18N
         lblNombreBuho.setForeground(new java.awt.Color(0, 0, 0));
         lblNombreBuho.setText("Buho");
-        pnlback.add(lblNombreBuho, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 390, 90, 40));
+        pnlback.add(lblNombreBuho, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 390, 90, 40));
 
         lblOso.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Personajes/oso_200x200.png"))); // NOI18N
-        pnlback.add(lblOso, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 200, 200, 200));
+        pnlback.add(lblOso, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 160, 200, 200));
 
         lblNombreoso.setFont(new java.awt.Font("Segoe UI", 3, 36)); // NOI18N
         lblNombreoso.setForeground(new java.awt.Color(0, 0, 0));
         lblNombreoso.setText("Oso");
-        pnlback.add(lblNombreoso, new org.netbeans.lib.awtextra.AbsoluteConstraints(560, 400, -1, -1));
+        pnlback.add(lblNombreoso, new org.netbeans.lib.awtextra.AbsoluteConstraints(610, 390, -1, -1));
 
         jButton1.setBackground(new java.awt.Color(0, 102, 102));
         jButton1.setFont(new java.awt.Font("Segoe UI", 3, 14)); // NOI18N
         jButton1.setText("Volver a Menu");
-        pnlback.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 80, 150, 40));
+        jButton1.addActionListener(this::jButton1ActionPerformed);
+        pnlback.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 60, 150, 40));
 
         lblFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Fondo.png"))); // NOI18N
         pnlback.add(lblFondo, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 790, 560));
@@ -100,30 +97,24 @@ public class GUI_Personajes extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+         // Crear el controlador
+    controlador.Controlador controlador = new controlador.Controlador();
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new GUI_Personajes().setVisible(true));
-    }
+    // Abrir el menú principal
+    GUI_Menuprincipal menu = new GUI_Menuprincipal(controlador);
+
+    // Centrar el menú
+    menu.setLocationRelativeTo(null);
+
+    // Mostrar el menú
+    menu.setVisible(true);
+
+    // Cerrar la ventana de personajes
+    this.dispose();
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+   
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;

@@ -52,6 +52,7 @@ public class GUI_Menuprincipal extends javax.swing.JFrame {
 
         btnJugar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Botones/boton_jugar_sin_fondo_200x100.png"))); // NOI18N
         btnJugar.setText("jButton1");
+        btnJugar.addActionListener(this::btnJugarActionPerformed);
         pnlBack.add(btnJugar, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 200, 240, 60));
 
         btnInstruccciones.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Botones/boton_instrucciones_200x100-Photoroom.png"))); // NOI18N
@@ -59,10 +60,12 @@ public class GUI_Menuprincipal extends javax.swing.JFrame {
         pnlBack.add(btnInstruccciones, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 260, 240, 60));
 
         btnPersonajes.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Botones/personajes_200x100_transparente-Photoroom.png"))); // NOI18N
+        btnPersonajes.addActionListener(this::btnPersonajesActionPerformed);
         pnlBack.add(btnPersonajes, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 320, 240, 60));
 
         jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Botones/salir_200x100_transparente (1).png"))); // NOI18N
         jButton2.setBorderPainted(false);
+        jButton2.addActionListener(this::jButton2ActionPerformed);
         pnlBack.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 380, 240, 60));
 
         lblFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/fondo_menu_800x533.png"))); // NOI18N
@@ -94,31 +97,40 @@ public class GUI_Menuprincipal extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_btnInstrucccionesActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
+    private void btnJugarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnJugarActionPerformed
+        // Abrir la ventana para elegir el tipo de palabra
+        GUI_TipoPalabra Tipo = new GUI_TipoPalabra();
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new GUI_Menuprincipal(null).setVisible(true));
-       
-    }
+        // Centrar la ventana
+        Tipo.setLocationRelativeTo(null);
+
+        // Mostrar la ventana
+        Tipo.setVisible(true);
+
+        // Cerrar el menú principal
+        this.dispose();
+
+    }//GEN-LAST:event_btnJugarActionPerformed
+
+    private void btnPersonajesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPersonajesActionPerformed
+        // Crear la ventana de personajes
+        GUI_Personajes personajes = new GUI_Personajes();
+
+        // Centrar la ventana
+        personajes.setLocationRelativeTo(null);
+
+        // Mostrar la ventana
+        personajes.setVisible(true);
+
+        // Cerrar el menú principal
+        this.dispose();
+    }//GEN-LAST:event_btnPersonajesActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        // Cerrar el programa
+        System.exit(0);
+    }//GEN-LAST:event_jButton2ActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnInstruccciones;
