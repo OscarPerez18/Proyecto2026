@@ -44,6 +44,7 @@ public class GUI_TipoPalabra extends javax.swing.JFrame {
         btnCerrar = new javax.swing.JButton();
         txtInfo = new javax.swing.JTextArea();
         btnSalir = new javax.swing.JButton();
+        btnSiguiente = new javax.swing.JButton();
         lblBackground = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -92,7 +93,7 @@ public class GUI_TipoPalabra extends javax.swing.JFrame {
                 btnCerrarActionPerformed(evt);
             }
         });
-        pnlBack.add(btnCerrar, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 450, -1, -1));
+        pnlBack.add(btnCerrar, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 450, -1, -1));
 
         txtInfo.setColumns(20);
         txtInfo.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -110,6 +111,16 @@ public class GUI_TipoPalabra extends javax.swing.JFrame {
             }
         });
         pnlBack.add(btnSalir, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 450, -1, -1));
+
+        btnSiguiente.setBackground(new java.awt.Color(0, 102, 153));
+        btnSiguiente.setFont(new java.awt.Font("Segoe UI", 3, 12)); // NOI18N
+        btnSiguiente.setText("Siguiente");
+        btnSiguiente.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSiguienteActionPerformed(evt);
+            }
+        });
+        pnlBack.add(btnSiguiente, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 450, -1, -1));
 
         lblBackground.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Fondo.png"))); // NOI18N
         pnlBack.add(lblBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
@@ -188,8 +199,23 @@ public class GUI_TipoPalabra extends javax.swing.JFrame {
     }//GEN-LAST:event_btnAgudasActionPerformed
 
     private void btnSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalirActionPerformed
-        // TODO add your handling code here:
+        // Cerrar la ventana actual
+        this.dispose();
     }//GEN-LAST:event_btnSalirActionPerformed
+
+    private void btnSiguienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSiguienteActionPerformed
+            // Abrir la siguiente ventana
+    GUI_Preguntas preguntas = new GUI_Preguntas();
+
+    // Centrar la ventana
+    preguntas.setLocationRelativeTo(null);
+
+    // Mostrar la ventana
+    preguntas.setVisible(true);
+
+    // Cerrar la ventana actual
+    this.dispose();
+    }//GEN-LAST:event_btnSiguienteActionPerformed
 
     /**
      * @param args the command line arguments
@@ -222,6 +248,7 @@ public class GUI_TipoPalabra extends javax.swing.JFrame {
     private javax.swing.JButton btnEsdrujulas;
     private javax.swing.JButton btnGraves;
     private javax.swing.JButton btnSalir;
+    private javax.swing.JButton btnSiguiente;
     private javax.swing.JLabel lblBackground;
     private javax.swing.JPanel pnlBack;
     private javax.swing.JTextArea txtInfo;
