@@ -12,6 +12,7 @@ import modelo.Explorador;
 import modelo.Personajes;
 import modelo.Pregunta;
 import vista.GUI_Menuprincipal;
+import vista.GUI_ventanaResultados;
 
 /**
  * Clase Controlador. Administra el funcionamiento del libro interactivo.
@@ -171,7 +172,7 @@ public class Controlador {
         // Comprobamos que el capítulo exista
         if (indice < 0 || indice >= capitulos.size()) {
             throw new IndexOutOfBoundsException(
-                    "El capítulo seleccionado no existe." );
+                    "El capítulo seleccionado no existe.");
         } // Fin del if
 
         // Guardamos el capítulo seleccionado
@@ -285,7 +286,7 @@ public class Controlador {
             resultadosPorCapitulo[indiceCapitulo][0]++;
             // Sumamos puntos al personaje
             if (personaje instanceof Explorador) {
-                ((Explorador) personaje).ganarPuntos( pregunta.getPuntuacion());
+                ((Explorador) personaje).ganarPuntos(pregunta.getPuntuacion());
             } // Fin del if
 
             return "¡Correcto! " + pregunta.getExplicacion();
@@ -320,7 +321,6 @@ public class Controlador {
     } // Fin del método obtenerIndiceGlobal
 
     //Avanza a la siguiente pregunta. Solo permite avanzar si ya fuerespondida.
-     
     public boolean siguientePregunta() {
         // Comprobamos que exista una pregunta
         if (obtenerPreguntaActual() == null) {
@@ -345,7 +345,7 @@ public class Controlador {
                 < getCapitulo().getPreguntas().size()) {
 
             indicePregunta++;
-            
+
             return true;
 
         } // Fin del if
@@ -437,7 +437,6 @@ public class Controlador {
     } // Fin del método getTotalPreguntas
 
     //Calcula el porcentaje de respuestas correctas.
-    
     public double getPorcentaje() {
         // Evitamos dividir entre cero
         if (getTotalRespondidas() == 0) {
@@ -455,7 +454,7 @@ public class Controlador {
         // Copiamos los resultados
         for (int i = 0; i < copia.length; i++) {
 
-            System.arraycopy(resultadosPorCapitulo[i],0,copia[i],0, 2);
+            System.arraycopy(resultadosPorCapitulo[i], 0, copia[i], 0, 2);
         } // Fin del for
 
         return copia;
@@ -469,13 +468,11 @@ public class Controlador {
     } // Fin del método getIndiceCapitulo
 
     //obtener el índice de la pregunta actual.
-    
     public int getIndicePregunta() {
         return indicePregunta;
     } // Fin del método getIndicePregunta
 
     //Reinicia el intento del estudiante. Limpia los resultados y vuelve al inicio
-    
     public void reiniciarIntento() {
         // Regresamos al primer capítulo
         indiceCapitulo = 0;
@@ -488,7 +485,7 @@ public class Controlador {
         respuestasRegistradas = new boolean[getTotalPreguntas()];
 
         // Reiniciamos los resultados por capítulo
-        resultadosPorCapitulo= new int[capitulos.size()][2];
+        resultadosPorCapitulo = new int[capitulos.size()][2];
 
         // Reiniciamos la asignatura
         asignaturaActual = new Espanol();
@@ -502,4 +499,13 @@ public class Controlador {
 
     } // Fin del método reiniciarIntento
 
+    public void mostrarResultados() {
+        ControladorResultados resultados = new ControladorResultados(this);
+
+        GUI_ventanaResultados ventana = new GUI_ventanaResultados();
+        ventana.setControladorResultados(resultados);
+
+        ventana.setLocationRelativeTo(null);
+        ventana.setVisible(true);
+    }
 } // Fin de la clase Controlador

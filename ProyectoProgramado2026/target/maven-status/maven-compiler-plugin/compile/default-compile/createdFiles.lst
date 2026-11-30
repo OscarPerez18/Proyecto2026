@@ -1,7 +1,6 @@
 modelo\Pregunta.class
 modelo\RegistroRespuestas.class
 vista\GUI_TipoPalabra.class
-modelo\Juego.class
 modelo\Buho.class
 vista\GUI_Preguntas.class
 vista\GUI_TipoPalabra$1.class
@@ -14,6 +13,7 @@ vista\GUI_TipoPalabra$4.class
 modelo\Espanol.class
 modelo\Resultados.class
 main\Principal.class
+vista\GUI_ventanaResultados.class
 vista\GUI_TipoPalabra$2.class
 modelo\Personajes.class
 modelo\Asignatura.class
@@ -25,4 +25,3 @@ controlador\Controlador.class
 vista\GUI_TipoPalabra$3.class
 vista\GUI_Menuprincipal.class
 modelo\Oso.class
-controlador\ControladorCapitulo.class
