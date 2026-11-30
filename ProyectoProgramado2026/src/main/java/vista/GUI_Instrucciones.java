@@ -9,9 +9,6 @@ package vista;
  * @author PC
  */
 public class GUI_Instrucciones extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(GUI_Instrucciones.class.getName());
-
     /**
      * Creates new form GUI_Instrucciones
      */
@@ -58,7 +55,7 @@ public class GUI_Instrucciones extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
     private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {
-      GUI_Menuprincipal menu = new GUI_Menuprincipal(this);
+    GUI_Menuprincipal menu = new GUI_Menuprincipal(this);
     menu.setLocationRelativeTo(null);
     menu.setVisible(true);
 

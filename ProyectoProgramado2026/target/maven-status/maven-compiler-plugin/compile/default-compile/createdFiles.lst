@@ -1,22 +1,13 @@
 modelo\Resultados.class
 main\Principal.class
 modelo\Pregunta.class
-<<<<<<< HEAD
 modelo\RegistroRespuestas.class
 modelo\Personajes.class
-=======
-vista\GUI_TipoPalabra$2.class
-modelo\RegistroRespuestas.class
-modelo\Personajes.class
-vista\GUI_TipoPalabra.class
-vista\GUI_Juego.class
->>>>>>> 0ab799f061d3a2a84f7502dc9e3a73a782ce20d5
 modelo\Asignatura.class
 modelo\Capitulo.class
 modelo\Juego.class
 modelo\Buho.class
 controlador\Controlador.class
-<<<<<<< HEAD
 vista\GUI_Esdrujulas.class
 vista\GUI_Graves.class
 modelo\Evaluable.class
@@ -28,17 +19,3 @@ modelo\Zorro.class
 vista\GUI_Agudas.class
 controlador\ControladorCapitulo.class
 modelo\Espanol.class
-=======
-vista\GUI_TipoPalabra$3.class
-vista\GUI_TipoPalabra$1.class
-modelo\Evaluable.class
-controlador\ControladorResultados.class
-modelo\Explorador.class
-modelo\Oso.class
-modelo\Zorro.class
-vista\MenuPrincipal.class
-controlador\ControladorCapitulo.class
-vista\GUI_TipoPalabra$4.class
-modelo\Espanol.class
-vista\Instrucciones.class
->>>>>>> 0ab799f061d3a2a84f7502dc9e3a73a782ce20d5
