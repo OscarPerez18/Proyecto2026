@@ -199,8 +199,20 @@ public class GUI_TipoPalabra extends javax.swing.JFrame {
     }//GEN-LAST:event_btnAgudasActionPerformed
 
     private void btnSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalirActionPerformed
-        // Cerrar la ventana actual
-        this.dispose();
+        // Crear el controlador
+    controlador.Controlador controlador = new controlador.Controlador();
+
+    // Abrir el menú principal
+    GUI_Menuprincipal menu = new GUI_Menuprincipal(controlador);
+
+    // Centrar el menú
+    menu.setLocationRelativeTo(null);
+
+    // Mostrar el menú principal
+    menu.setVisible(true);
+
+    // Cerrar la ventana actual
+    this.dispose();
     }//GEN-LAST:event_btnSalirActionPerformed
 
     private void btnSiguienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSiguienteActionPerformed
