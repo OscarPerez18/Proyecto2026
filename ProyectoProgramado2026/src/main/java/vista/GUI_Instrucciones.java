@@ -4,16 +4,24 @@
  */
 package vista;
 
+import controlador.Controlador;
+
 /**
  *
  * @author PC
  */
 public class GUI_Instrucciones extends javax.swing.JFrame {
+
+
+    private Controlador controlador;
+
+   
     /**
      * Creates new form GUI_Instrucciones
      */
     public GUI_Instrucciones() {
         initComponents();
+       this.controlador = controlador;
     }
 
     /**
@@ -36,6 +44,7 @@ public class GUI_Instrucciones extends javax.swing.JFrame {
         btnVolverMenu.setBackground(new java.awt.Color(0, 102, 102));
         btnVolverMenu.setFont(new java.awt.Font("Segoe UI", 3, 18)); // NOI18N
         btnVolverMenu.setText("Volver a Menu");
+        btnVolverMenu.addActionListener(this::btnVolverMenuActionPerformed);
         pnlBack.add(btnVolverMenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 370, 250, 60));
 
         lblFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Instrucciones.jpg"))); // NOI18N
@@ -54,43 +63,21 @@ public class GUI_Instrucciones extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-    private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {
-    GUI_Menuprincipal menu = new GUI_Menuprincipal(this);
+
+    private void btnVolverMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverMenuActionPerformed
+       // Crear el menú principal
+    GUI_Menuprincipal menu = new GUI_Menuprincipal(controlador);
+
+    // Centrar la ventana
     menu.setLocationRelativeTo(null);
+
+    // Mostrar el menú
     menu.setVisible(true);
 
-    java.awt.Window ventanaActual
-            = javax.swing.SwingUtilities.getWindowAncestor(this);
+    // Cerrar la ventana actual
+    this.dispose();
+    }//GEN-LAST:event_btnVolverMenuActionPerformed
 
-    if (ventanaActual != null) {
-        ventanaActual.dispose();
-        }
-    }
-
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new GUI_Instrucciones().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnVolverMenu;
