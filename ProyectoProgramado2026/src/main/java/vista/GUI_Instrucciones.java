@@ -4,12 +4,16 @@
  */
 package vista;
 
+import controlador.Controlador;
+
 /**
  *
  * @author PC
  */
 public class GUI_Instrucciones extends javax.swing.JFrame {
-    
+
+    private Controlador controlador;
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(GUI_Instrucciones.class.getName());
 
     /**
@@ -17,6 +21,7 @@ public class GUI_Instrucciones extends javax.swing.JFrame {
      */
     public GUI_Instrucciones() {
         initComponents();
+        this.controlador = controlador;
     }
 
     /**
@@ -39,6 +44,7 @@ public class GUI_Instrucciones extends javax.swing.JFrame {
         btnVolverMenu.setBackground(new java.awt.Color(0, 102, 102));
         btnVolverMenu.setFont(new java.awt.Font("Segoe UI", 3, 18)); // NOI18N
         btnVolverMenu.setText("Volver a Menu");
+        btnVolverMenu.addActionListener(this::btnVolverMenuActionPerformed);
         pnlBack.add(btnVolverMenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 370, 250, 60));
 
         lblFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Instrucciones.jpg"))); // NOI18N
@@ -57,18 +63,14 @@ public class GUI_Instrucciones extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-    private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {
-      GUI_Menuprincipal menu = new GUI_Menuprincipal(this);
-    menu.setLocationRelativeTo(null);
-    menu.setVisible(true);
 
-    java.awt.Window ventanaActual
-            = javax.swing.SwingUtilities.getWindowAncestor(this);
+    private void btnVolverMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverMenuActionPerformed
+        GUI_Menuprincipal menu = new GUI_Menuprincipal(controlador);
+        menu.setLocationRelativeTo(null);
+        menu.setVisible(true);
 
-    if (ventanaActual != null) {
-        ventanaActual.dispose();
-        }
-    }
+        this.dispose();
+    }//GEN-LAST:event_btnVolverMenuActionPerformed
 
     /**
      * @param args the command line arguments
