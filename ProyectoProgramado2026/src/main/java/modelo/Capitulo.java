@@ -256,7 +256,7 @@ public class Capitulo {
 
         Capitulo esdrujulas = new Capitulo(
                 3,
-                "Palabras esdrújulas",
+                "Palabras Esdrújulas",
                 "Identificar palabras con fuerza de voz "
                 + "en la antepenúltima sílaba.",
                 "Las palabras esdrújulas tienen la sílaba tónica "

@@ -11,7 +11,7 @@ import modelo.Espanol;
 import modelo.Explorador;
 import modelo.Personajes;
 import modelo.Pregunta;
-import vista.MenuPrincipal;
+import vista.GUI_Menuprincipal;
 
 /**
  * Clase Controlador. Administra el funcionamiento del libro interactivo.
@@ -48,7 +48,7 @@ public class Controlador {
     private Personajes personaje;
 
     // Vista del menú principal
-    private MenuPrincipal menu;
+    private GUI_Menuprincipal menu;
 
     /**
      * Constructor del controlador. Inicializa los capítulos y las variables.
@@ -128,12 +128,12 @@ public class Controlador {
     } // Fin del método setPersonaje
 
     ///Obtiene la vista del menú principal.
-    public MenuPrincipal getMenu() {
+    public GUI_Menuprincipal getMenu() {
         return menu;
     } // Fin del método getMenu
 
     /// Guarda la vista del menú principal.
-    public void setMenu(MenuPrincipal menu) {
+    public void setMenu(GUI_Menuprincipal menu) {
         this.menu = menu;
     } // Fin del método setMenu
 
@@ -141,7 +141,7 @@ public class Controlador {
     public void iniciarMenuPrincipal() {
         if (menu == null || !menu.isDisplayable()) {
             // Enviamos el controlador a la vista
-            menu = new MenuPrincipal(this);
+            menu = new GUI_Menuprincipal(this);
         } // Fin del if
         // Centramos la ventana
         menu.setLocationRelativeTo(null);

@@ -5,6 +5,7 @@
 package main;
 
 import controlador.Controlador;
+import javax.swing.SwingUtilities;
 
 /**
  *
@@ -13,8 +14,11 @@ import controlador.Controlador;
 public class Principal {
 
     public static void main(String[] args) {
-        Controlador menu = new Controlador();
-        menu.iniciarJuego();
-        
-    }//fin del main 
-}//fin de la principal 
+        SwingUtilities.invokeLater(() -> {
+            Controlador controlador = new Controlador();
+            controlador.iniciarMenuPrincipal();});
+    }
+}//FIN CLASE 
+
+    
+
