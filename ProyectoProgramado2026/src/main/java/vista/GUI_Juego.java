@@ -9,121 +9,126 @@ package vista;
  * @author PC
  */
 public class GUI_Juego extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(GUI_Juego.class.getName());
     // Lista de palabras del juego
     private String[] palabras = {
-    "canción", "árbol", "música",
-    "café", "mesa", "teléfono",
-    "limón", "lápiz", "pájaro",
-    "reloj", "ventana", "médico",
-    "papel", "joven", "brújula"
-};
+        "canción", "árbol", "música",
+        "café", "mesa", "teléfono",
+        "limón", "lápiz", "pájaro",
+        "reloj", "ventana", "médico",
+        "papel", "joven", "brújula"
+    };
 
     // Respuestas correctas
     private String[] respuestas = {
-    "Aguda", "Grave", "Esdrújula",
-    "Aguda", "Grave", "Esdrújula",
-    "Aguda", "Grave", "Esdrújula",
-    "Aguda", "Grave", "Esdrújula",
-    "Aguda", "Grave", "Esdrújula"
-};
+        "Aguda", "Grave", "Esdrújula",
+        "Aguda", "Grave", "Esdrújula",
+        "Aguda", "Grave", "Esdrújula",
+        "Aguda", "Grave", "Esdrújula",
+        "Aguda", "Grave", "Esdrújula"
+    };
 
     private int preguntaActual = 0;
     private int puntos = 0;
+    private int fallos = 0;
+    private int respondidas = 0;
     private boolean respondida = false;
-    
-    private javax.swing.ButtonGroup grupoRespuestas =
-        new javax.swing.ButtonGroup();
-    
-    
+
+    private javax.swing.ButtonGroup grupoRespuestas
+            = new javax.swing.ButtonGroup();
+
     /**
      * Creates new form GUI_Juego
      */
     public GUI_Juego() {
-    initComponents();
+        initComponents();
 
-    setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-    setLocationRelativeTo(null);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setLocationRelativeTo(null);
 
-    grupoRespuestas.add(rbAgudas);
-    grupoRespuestas.add(rbGraves);
-    grupoRespuestas.add(rbEsdrujulas);
+        grupoRespuestas.add(rbAgudas);
+        grupoRespuestas.add(rbGraves);
+        grupoRespuestas.add(rbEsdrujulas);
 
-    btnSiguiente.setEnabled(false);
+        btnSiguiente.setEnabled(false);
 
-    mostrarPregunta();
-}
+        mostrarPregunta();
+    }
 
     private void mostrarPregunta() {
-    lblPregunta.setText("¿Qué tipo de palabra es?");
-    lblPalabra.setText(palabras[preguntaActual]);
+        lblPregunta.setText("¿Qué tipo de palabra es?");
+        lblPalabra.setText(palabras[preguntaActual]);
 
-    lblResultado.setText("");
-    lblPuntos.setText("Puntos: " + puntos);
+        lblResultado.setText("");
+        lblPuntos.setText("Puntos: " + puntos);
 
-    grupoRespuestas.clearSelection();
+        grupoRespuestas.clearSelection();
 
-    btnResponder.setEnabled(true);
-    btnSiguiente.setEnabled(false);
+        btnResponder.setEnabled(true);
+        btnSiguiente.setEnabled(false);
 
-    respondida = false;
-}
-    
-    
+        respondida = false;
+    }
+
     private void comprobarRespuesta() {
 
-    if (respondida) {
-        return;
+        if (respondida) {
+            return;
+        }
+
+        String seleccion = "";
+
+        if (rbAgudas.isSelected()) {
+            seleccion = "Aguda";
+        } else if (rbGraves.isSelected()) {
+            seleccion = "Grave";
+        } else if (rbEsdrujulas.isSelected()) {
+            seleccion = "Esdrújula";
+        }
+
+        if (seleccion.isEmpty()) {
+            lblResultado.setText("Seleccioná una respuesta.");
+            return;
+        }
+
+        if (seleccion.equals(respuestas[preguntaActual])) {
+            puntos++;
+            lblResultado.setText("¡Correcto!");
+        } else {
+            fallos++;
+            lblResultado.setText("Incorrecto. Era " + respuestas[preguntaActual]);
+        }
+
+        respondidas++;
+
+        lblPuntos.setText("Puntos: " + puntos);
+
+        respondida = true;
+        btnResponder.setEnabled(false);
+        btnSiguiente.setEnabled(true);
     }
 
-    String seleccion = "";
-
-    if (rbAgudas.isSelected()) {
-        seleccion = "Aguda";
-    } else if (rbGraves.isSelected()) {
-        seleccion = "Grave";
-    } else if (rbEsdrujulas.isSelected()) {
-        seleccion = "Esdrújula";
-    }
-
-    if (seleccion.isEmpty()) {
-        lblResultado.setText("Seleccioná una respuesta.");
-        return;
-    }
-
-    if (seleccion.equals(respuestas[preguntaActual])) {
-        puntos++;
-        lblResultado.setText("¡Correcto!");
-    } else {
-        lblResultado.setText("Incorrecto. Era " + respuestas[preguntaActual]);
-    }
-
-    lblPuntos.setText("Puntos: " + puntos);
-
-    respondida = true;
-    btnResponder.setEnabled(false);
-    btnSiguiente.setEnabled(true);
-}
     private void siguientePregunta() {
 
-    preguntaActual++;
+        preguntaActual++;
 
-    if (preguntaActual < palabras.length) {
-        mostrarPregunta();
-    } else {
-        lblPregunta.setText("¡Juego terminado!");
-        lblPalabra.setText("Tu resultado final:");
-        lblResultado.setText("Obtuviste " + puntos + " de " + palabras.length + " puntos.");
+        if (preguntaActual < palabras.length) {
+            mostrarPregunta();
+        } else {
+            lblPregunta.setText("¡Juego terminado!");
+            lblPalabra.setText("Tu resultado final:");
+            lblResultado.setText("Obtuviste " + puntos + " de " + palabras.length + " puntos.");
 
-        rbAgudas.setVisible(false);
-        rbGraves.setVisible(false);
-        rbEsdrujulas.setVisible(false);
+            rbAgudas.setVisible(false);
+            rbGraves.setVisible(false);
+            rbEsdrujulas.setVisible(false);
 
-        btnResponder.setVisible(false);
-        btnSiguiente.setEnabled(false);
+            btnResponder.setVisible(false);
+            btnSiguiente.setEnabled(false);
+        }
     }
-}
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -245,11 +250,11 @@ public class GUI_Juego extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnResponderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnResponderActionPerformed
-         comprobarRespuesta();
+        comprobarRespuesta();
     }//GEN-LAST:event_btnResponderActionPerformed
 
     private void btnSiguienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSiguienteActionPerformed
-       siguientePregunta();
+        siguientePregunta();
     }//GEN-LAST:event_btnSiguienteActionPerformed
 
     private void rbAgudasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rbAgudasActionPerformed
@@ -257,7 +262,9 @@ public class GUI_Juego extends javax.swing.JFrame {
     }//GEN-LAST:event_rbAgudasActionPerformed
 
     private void btnSiguientePagActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSiguientePagActionPerformed
-        GUI_ventanaResultados ventana = new GUI_ventanaResultados();
+        GUI_ventanaResultados ventana
+                = new GUI_ventanaResultados(puntos, fallos, respondidas);
+        ventana.setLocationRelativeTo(null);
         ventana.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_btnSiguientePagActionPerformed

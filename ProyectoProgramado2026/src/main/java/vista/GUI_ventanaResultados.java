@@ -4,8 +4,6 @@
  */
 package vista;
 
-import controlador.ControladorResultados;
-
 /**
  *
  * @author Hp
@@ -17,41 +15,41 @@ public class GUI_ventanaResultados extends javax.swing.JFrame {
     /**
      * Creates new form GUI_ventanaRssultados
      */
+    private int puntos;
+    private int fallos;
+    private int respondidas;
+    private int total;
+
     public GUI_ventanaResultados() {
         initComponents();
 
-        pnl_Datos.setVisible(false);
         pnl_principal.setVisible(true);
     }
 
-    private ControladorResultados controladorR;
-
-    public void setControladorResultados(ControladorResultados controladorResultados) {
-        this.controladorR = controladorR;
-    }
-
-    private void mostrarResultados() {
-        txt_resultados.setText(controladorR.resultadosPartida());
-        pnl_principal.setVisible(false);
-        pnl_Datos.setVisible(true);
-    }
-
-    private void volverPanelPrincipal() {
-        pnl_Datos.setVisible(false);
+    public GUI_ventanaResultados(int puntos, int fallos, int respondidas) {
+        initComponents();
         pnl_principal.setVisible(true);
+
+        this.puntos = puntos;
+        this.fallos = fallos;
+        this.respondidas = respondidas;
     }
-    
-    
-    
+
+    private void abrirSubventanaR() {
+        GUI_SubVentana ventana = new GUI_SubVentana();
+
+        ventana.mostrarResultados(puntos, fallos, respondidas);
+
+        ventana.setLocationRelativeTo(this);
+        ventana.setVisible(true);
+    }
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
         pnl_principal = new javax.swing.JPanel();
-        pnl_Datos = new javax.swing.JPanel();
-        txt_resultados = new javax.swing.JTextArea();
-        bnt_volver = new javax.swing.JButton();
+        btn_volverMenu = new javax.swing.JButton();
         btn_mostrarR = new javax.swing.JButton();
         lbl_panel = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
@@ -60,45 +58,13 @@ public class GUI_ventanaResultados extends javax.swing.JFrame {
 
         pnl_principal.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        txt_resultados.setEditable(false);
-        txt_resultados.setColumns(20);
-        txt_resultados.setRows(5);
-
-        bnt_volver.setText("VOLVER");
-        bnt_volver.addActionListener(this::bnt_volverActionPerformed);
-
-        javax.swing.GroupLayout pnl_DatosLayout = new javax.swing.GroupLayout(pnl_Datos);
-        pnl_Datos.setLayout(pnl_DatosLayout);
-        pnl_DatosLayout.setHorizontalGroup(
-            pnl_DatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnl_DatosLayout.createSequentialGroup()
-                .addGap(213, 213, 213)
-                .addComponent(bnt_volver)
-                .addContainerGap(245, Short.MAX_VALUE))
-            .addGroup(pnl_DatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnl_DatosLayout.createSequentialGroup()
-                    .addContainerGap()
-                    .addComponent(txt_resultados, javax.swing.GroupLayout.DEFAULT_SIZE, 518, Short.MAX_VALUE)
-                    .addContainerGap()))
-        );
-        pnl_DatosLayout.setVerticalGroup(
-            pnl_DatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnl_DatosLayout.createSequentialGroup()
-                .addContainerGap(231, Short.MAX_VALUE)
-                .addComponent(bnt_volver)
-                .addContainerGap())
-            .addGroup(pnl_DatosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(pnl_DatosLayout.createSequentialGroup()
-                    .addContainerGap()
-                    .addComponent(txt_resultados, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addContainerGap(34, Short.MAX_VALUE)))
-        );
-
-        pnl_principal.add(pnl_Datos, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 70, 530, 260));
+        btn_volverMenu.setText("Menu Principal");
+        btn_volverMenu.addActionListener(this::btn_volverMenuActionPerformed);
+        pnl_principal.add(btn_volverMenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 210, -1, -1));
 
         btn_mostrarR.setText("MOSTRAR RESULTADOS");
         btn_mostrarR.addActionListener(this::btn_mostrarRActionPerformed);
-        pnl_principal.add(btn_mostrarR, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 210, -1, -1));
+        pnl_principal.add(btn_mostrarR, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 180, -1, -1));
 
         lbl_panel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Sin título-8.png"))); // NOI18N
         lbl_panel.setText("jLabel2");
@@ -123,23 +89,25 @@ public class GUI_ventanaResultados extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void bnt_volverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bnt_volverActionPerformed
-        volverPanelPrincipal();    }//GEN-LAST:event_bnt_volverActionPerformed
-
     private void btn_mostrarRActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_mostrarRActionPerformed
-        mostrarResultados();    }//GEN-LAST:event_btn_mostrarRActionPerformed
+        abrirSubventanaR();    }//GEN-LAST:event_btn_mostrarRActionPerformed
+
+    private void btn_volverMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_volverMenuActionPerformed
+        GUI_Menuprincipal menu = new GUI_Menuprincipal();
+        menu.setVisible(true);
+        this.dispose();
+
+    }//GEN-LAST:event_btn_volverMenuActionPerformed
 
     /**
      * @param args the command line arguments
      */
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton bnt_volver;
     private javax.swing.JButton btn_mostrarR;
+    private javax.swing.JButton btn_volverMenu;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel lbl_panel;
-    private javax.swing.JPanel pnl_Datos;
     private javax.swing.JPanel pnl_principal;
-    private javax.swing.JTextArea txt_resultados;
     // End of variables declaration//GEN-END:variables
 }

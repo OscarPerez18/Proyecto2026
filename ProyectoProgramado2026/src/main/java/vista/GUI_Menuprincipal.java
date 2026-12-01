@@ -11,8 +11,9 @@ import controlador.Controlador;
  * @author PC
  */
 public class GUI_Menuprincipal extends javax.swing.JFrame {
+
     private Controlador controlador;
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(GUI_Menuprincipal.class.getName());
 
     /**
@@ -26,8 +27,9 @@ public class GUI_Menuprincipal extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }
 
-    GUI_Menuprincipal() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public GUI_Menuprincipal() {
+        initComponents();
+        setLocationRelativeTo(null);
     }
 
     /**

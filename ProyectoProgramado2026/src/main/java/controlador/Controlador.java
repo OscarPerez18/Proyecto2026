@@ -505,7 +505,8 @@ public class Controlador {
         ControladorResultados resultados = new ControladorResultados(this);
 
         GUI_ventanaResultados ventana = new GUI_ventanaResultados();
-        ventana.setControladorResultados(resultados);
+        
+        System.out.println("Controlador creado: " + resultados);
 
         ventana.setLocationRelativeTo(null);
         ventana.setVisible(true);

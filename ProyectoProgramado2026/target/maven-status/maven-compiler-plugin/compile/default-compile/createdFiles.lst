@@ -1,5 +1,6 @@
 modelo\Pregunta.class
 modelo\RegistroRespuestas.class
+vista\GUI_SubVentana.class
 vista\GUI_TipoPalabra.class
 vista\GUI_Juego.class
 modelo\Buho.class

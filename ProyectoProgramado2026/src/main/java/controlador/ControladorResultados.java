@@ -8,10 +8,8 @@ package controlador;
  *
  * @author Felixx
  */
-//Cree una aparte para controlar la ventana de rssultados ya que 
-//no se puede solamente imprimir resultados al final 
-//y encargar todo a controladorMenu dejaria esa clase
-//con mas de cien lineas de codigo
+//Esta clase por cambios a ultimo momento queda nula se creo con el propsito de mostrar resultados
+//pero se cambio la identacion
 public class ControladorResultados {
 
     private Controlador controlador;
