@@ -257,7 +257,9 @@ public class GUI_Juego extends javax.swing.JFrame {
     }//GEN-LAST:event_rbAgudasActionPerformed
 
     private void btnSiguientePagActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSiguientePagActionPerformed
-        // TODO add your handling code here:
+        GUI_ventanaResultados ventana = new GUI_ventanaResultados();
+        ventana.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_btnSiguientePagActionPerformed
 
     /**

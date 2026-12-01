@@ -1,11 +1,7 @@
 modelo\Pregunta.class
 modelo\RegistroRespuestas.class
 vista\GUI_TipoPalabra.class
-<<<<<<< Updated upstream
-=======
 vista\GUI_Juego.class
-modelo\Juego.class
->>>>>>> Stashed changes
 modelo\Buho.class
 vista\GUI_TipoPalabra$1.class
 modelo\Evaluable.class
