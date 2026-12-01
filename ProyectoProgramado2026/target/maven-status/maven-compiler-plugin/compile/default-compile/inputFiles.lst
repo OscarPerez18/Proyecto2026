@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 C:\Users\HP\Documents\FUNDAMENTOS PROGRAMACION\Tarea 2 Libro\Proyecto2026\ProyectoProgramado2026\src\main\java\controlador\Controlador.java
 C:\Users\HP\Documents\FUNDAMENTOS PROGRAMACION\Tarea 2 Libro\Proyecto2026\ProyectoProgramado2026\src\main\java\controlador\ControladorResultados.java
 C:\Users\HP\Documents\FUNDAMENTOS PROGRAMACION\Tarea 2 Libro\Proyecto2026\ProyectoProgramado2026\src\main\java\main\Principal.java
@@ -19,3 +20,27 @@ C:\Users\HP\Documents\FUNDAMENTOS PROGRAMACION\Tarea 2 Libro\Proyecto2026\Proyec
 C:\Users\HP\Documents\FUNDAMENTOS PROGRAMACION\Tarea 2 Libro\Proyecto2026\ProyectoProgramado2026\src\main\java\vista\GUI_Preguntas.java
 C:\Users\HP\Documents\FUNDAMENTOS PROGRAMACION\Tarea 2 Libro\Proyecto2026\ProyectoProgramado2026\src\main\java\vista\GUI_TipoPalabra.java
 C:\Users\HP\Documents\FUNDAMENTOS PROGRAMACION\Tarea 2 Libro\Proyecto2026\ProyectoProgramado2026\src\main\java\vista\GUI_ventanaResultados.java
+=======
+C:\Users\PC\Desktop\ProyectoFinal Progra\Proyecto2026\ProyectoProgramado2026\src\main\java\controlador\Controlador.java
+C:\Users\PC\Desktop\ProyectoFinal Progra\Proyecto2026\ProyectoProgramado2026\src\main\java\controlador\ControladorCapitulo.java
+C:\Users\PC\Desktop\ProyectoFinal Progra\Proyecto2026\ProyectoProgramado2026\src\main\java\controlador\ControladorResultados.java
+C:\Users\PC\Desktop\ProyectoFinal Progra\Proyecto2026\ProyectoProgramado2026\src\main\java\main\Principal.java
+C:\Users\PC\Desktop\ProyectoFinal Progra\Proyecto2026\ProyectoProgramado2026\src\main\java\modelo\Asignatura.java
+C:\Users\PC\Desktop\ProyectoFinal Progra\Proyecto2026\ProyectoProgramado2026\src\main\java\modelo\Buho.java
+C:\Users\PC\Desktop\ProyectoFinal Progra\Proyecto2026\ProyectoProgramado2026\src\main\java\modelo\Capitulo.java
+C:\Users\PC\Desktop\ProyectoFinal Progra\Proyecto2026\ProyectoProgramado2026\src\main\java\modelo\Espanol.java
+C:\Users\PC\Desktop\ProyectoFinal Progra\Proyecto2026\ProyectoProgramado2026\src\main\java\modelo\Evaluable.java
+C:\Users\PC\Desktop\ProyectoFinal Progra\Proyecto2026\ProyectoProgramado2026\src\main\java\modelo\Explorador.java
+C:\Users\PC\Desktop\ProyectoFinal Progra\Proyecto2026\ProyectoProgramado2026\src\main\java\modelo\Juego.java
+C:\Users\PC\Desktop\ProyectoFinal Progra\Proyecto2026\ProyectoProgramado2026\src\main\java\modelo\Oso.java
+C:\Users\PC\Desktop\ProyectoFinal Progra\Proyecto2026\ProyectoProgramado2026\src\main\java\modelo\Personajes.java
+C:\Users\PC\Desktop\ProyectoFinal Progra\Proyecto2026\ProyectoProgramado2026\src\main\java\modelo\Pregunta.java
+C:\Users\PC\Desktop\ProyectoFinal Progra\Proyecto2026\ProyectoProgramado2026\src\main\java\modelo\RegistroRespuestas.java
+C:\Users\PC\Desktop\ProyectoFinal Progra\Proyecto2026\ProyectoProgramado2026\src\main\java\modelo\Resultados.java
+C:\Users\PC\Desktop\ProyectoFinal Progra\Proyecto2026\ProyectoProgramado2026\src\main\java\modelo\Zorro.java
+C:\Users\PC\Desktop\ProyectoFinal Progra\Proyecto2026\ProyectoProgramado2026\src\main\java\vista\GUI_Instrucciones.java
+C:\Users\PC\Desktop\ProyectoFinal Progra\Proyecto2026\ProyectoProgramado2026\src\main\java\vista\GUI_Juego.java
+C:\Users\PC\Desktop\ProyectoFinal Progra\Proyecto2026\ProyectoProgramado2026\src\main\java\vista\GUI_Menuprincipal.java
+C:\Users\PC\Desktop\ProyectoFinal Progra\Proyecto2026\ProyectoProgramado2026\src\main\java\vista\GUI_Personajes.java
+C:\Users\PC\Desktop\ProyectoFinal Progra\Proyecto2026\ProyectoProgramado2026\src\main\java\vista\GUI_TipoPalabra.java
+>>>>>>> Stashed changes

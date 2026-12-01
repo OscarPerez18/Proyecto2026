@@ -217,16 +217,14 @@ public class GUI_TipoPalabra extends javax.swing.JFrame {
 
     private void btnSiguienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSiguienteActionPerformed
             // Abrir la siguiente ventana
-    GUI_Preguntas preguntas = new GUI_Preguntas();
+    GUI_Juego juego = new GUI_Juego();
 
-    // Centrar la ventana
-    preguntas.setLocationRelativeTo(null);
+    juego.setLocationRelativeTo(null);
 
-    // Mostrar la ventana
-    preguntas.setVisible(true);
+    juego.setVisible(true);
 
-    // Cerrar la ventana actual
     this.dispose();
+
     }//GEN-LAST:event_btnSiguienteActionPerformed
 
     /**

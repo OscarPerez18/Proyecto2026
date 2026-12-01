@@ -498,6 +498,8 @@ public class Controlador {
         } // Fin del if
 
     } // Fin del método reiniciarIntento
+    
+    
 
     public void mostrarResultados() {
         ControladorResultados resultados = new ControladorResultados(this);
